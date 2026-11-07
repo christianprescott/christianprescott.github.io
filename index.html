@@ -91,7 +91,8 @@
 
 		</div>
 	</div>
-	<div id="parallax" class="parallax">
+	<div class="mountain-space mountain-height" aria-hidden="true"></div>
+	<div id="parallax" class="parallax mountain-height">
 		<div class="parallax__layer">
 			<svg width="1694" height="316.333" viewBox="0 0 1694 316.333">
 				<g id="_x31_">
@@ -143,7 +144,6 @@
 			</svg>
 		</div>
 	</div>
-	</body>
 	<script type="text/javascript">
 		/*
 		 * Simple, but not very robust, parallax scrolling in vanilla JS. Won't
@@ -154,8 +154,9 @@
 		var layers = document.getElementById('parallax').children;
 
 		function tick(){
-			var viewport = document.body.offsetHeight;
-			var scrollable = document.body.scrollHeight - viewport;
+			var viewport = window.innerHeight;
+			var documentHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+			var scrollable = Math.max(0, documentHeight - viewport);
 			var scrolled = window.pageYOffset;
 			var offset = (scrollable - scrolled) / Math.max(viewport, 1);
 
@@ -171,4 +172,6 @@
 		window.addEventListener('scroll', request, false);
 		window.addEventListener('resize', request, false);
 	</script>
+	</body>
+
 </html>
