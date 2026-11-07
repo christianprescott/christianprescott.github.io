@@ -1,6 +1,6 @@
 ﻿html {
 	--color-background: white;
-	--color-body: #282828;
+	--color-body: #383333;
 	color-scheme: light dark;
 }
 
@@ -63,7 +63,6 @@ div {
 
 portfolio-activity {
 	--portfolio-activity-color: currentColor;
-	--portfolio-activity-border-color: currentColor;
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.5rem;
@@ -246,9 +245,17 @@ html[data-theme="light"] { color-scheme: light; }
 }
 
 body { background: var(--color-background); }
+html[data-theme="light"] body,
+html:not([data-theme]) body {
+	background: linear-gradient(to bottom, #f7fbff 0%, #eaf3fa 60%, #f5e5d5 74%, #e9b99b 88%, #d88e78 100%);
+	background-attachment: fixed;
+}
+html[data-theme="dark"] body {
+	background: linear-gradient(to bottom, #080f27 0%, #101a38 60%, #25304e 68%, #66505c 80%, #b87568 94%);
+	background-attachment: fixed;
+}
 @media (prefers-color-scheme: dark) {
-	html:not([data-theme]) body,
-	html[data-theme="dark"] body {
+	html:not([data-theme]) body {
 		background: linear-gradient(to bottom, #080f27 0%, #101a38 60%, #25304e 68%, #66505c 80%, #b87568 94%);
 		background-attachment: fixed;
 	}
