@@ -1,6 +1,33 @@
 <!DOCTYPE html>
 <html>
 <head>
+	<script>
+		function getSavedTheme() {
+			try {
+				const theme = JSON.parse(localStorage.getItem('theme'));
+				return typeof theme === 'boolean' ? theme : null;
+			} catch (_) {
+				return null;
+			}
+		}
+
+		const savedTheme = getSavedTheme();
+		if (savedTheme !== null) document.documentElement.dataset.theme = savedTheme ? 'dark' : 'light';
+
+		function setupThemeSwitch(toggle) {
+			const dark = savedTheme ?? window.matchMedia('(prefers-color-scheme: dark)').matches;
+			toggle.checked = dark;
+			document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+
+			toggle.addEventListener('change', () => {
+				const selected = toggle.checked;
+				document.documentElement.dataset.theme = selected ? 'dark' : 'light';
+				try {
+					localStorage.setItem('theme', JSON.stringify(selected));
+				} catch (_) {}
+			});
+		}
+	</script>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Christian Prescott</title>
 	<meta name="description" content="Christian is a software engineer in Utah and graduate of Clemson University.">
@@ -24,6 +51,7 @@
 				<li><a href="https://steamcommunity.com/id/performedbeef/" class="icon steam" title="Steam"><span>steamcommunity.com/id/performedbeef/</span></a></li>
 				<li><a href="https://www.google.com/maps/place/Ogden,+UT/" class="icon map" title="Location"><span>Ogden, UT</span></a></li>
 			</ul>
+			<label class="theme-toggle"><input type="checkbox" aria-label="Dark mode"> Dark mode</label>
 		</div>
 		<div class="portfolio">
 			<portfolio-activity count="4" displayName="Christian"></portfolio-activity>
@@ -173,6 +201,9 @@
 		window.addEventListener('scroll', request, false);
 		window.addEventListener('resize', request, false);
 	</script>
-	</body>
+	<script>
+		setupThemeSwitch(document.querySelector('.theme-toggle input'));
+	</script>
+</body>
 
 </html>
