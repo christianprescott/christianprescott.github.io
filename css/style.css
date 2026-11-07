@@ -230,6 +230,8 @@ svg {
 html[data-theme="dark"] {
 	--color-background: #080f27;
 	--color-body: #f5f3ed;
+	--color-sun: #ffc933;
+	--color-moon: #9bb0ff;
 	color-scheme: dark;
 }
 html[data-theme="light"] { color-scheme: light; }
@@ -237,6 +239,8 @@ html[data-theme="light"] { color-scheme: light; }
 	html:not([data-theme]) {
 		--color-background: #080f27;
 		--color-body: #f5f3ed;
+		--color-sun: #ffc933;
+		--color-moon: #9bb0ff;
 		color-scheme: dark;
 	}
 }
@@ -251,14 +255,51 @@ body { background: var(--color-background); }
 }
 
 .theme-toggle {
-	margin-top: .5rem;
-	padding: .35rem .6rem;
-	font: inherit;
-	color: var(--color-body);
+	position: fixed;
+	right: 1rem;
+	bottom: 1rem;
+	display: inline-flex;
 	background: var(--color-background);
-	border: 1px solid currentColor;
-	border-radius: .25rem;
+	border-radius: 1rem;
 	cursor: pointer;
+	vertical-align: middle;
 }
-.theme-toggle input:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.theme-toggle input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+.theme-track {
+	user-select: none;
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	box-sizing: border-box;
+	width: 3.5rem;
+	height: 1.8rem;
+	padding: 0 2px;
+	border: 2px solid currentColor;
+	border-radius: 1rem;
+	color: var(--color-body);
+	font: .85rem FontAwesome;
+}
+.theme-sun, .theme-moon { position: relative; width: 1.3rem; text-align: center; line-height: 1.3rem; }
+.theme-sun { color: var(--color-sun, #d19500); }
+.theme-moon { color: var(--color-moon, #5f78cc); }
+.theme-thumb {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	box-sizing: border-box;
+	width: 1.3rem;
+	height: 1.3rem;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	background: var(--color-background);
+	transition: transform .2s ease;
+}
+.theme-toggle input:checked + .theme-track .theme-thumb { transform: translateX(1.7rem); }
+.theme-toggle input:focus-visible + .theme-track { outline: 3px solid currentColor; outline-offset: 3px; }
 @media print { .theme-toggle { display: none; } }
