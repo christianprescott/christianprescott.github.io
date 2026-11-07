@@ -224,7 +224,8 @@ svg {
 
 @media(prefers-color-scheme: dark) {
 	body {
-		background: var(--color-body);
+		background: linear-gradient(to bottom, #080f27 0%, #101a38 60%, #25304e 68%, #66505c 80%, #b87568 94%);
+		background-attachment: fixed;
 	}
 	
 	body, a {
